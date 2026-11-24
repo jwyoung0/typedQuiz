@@ -61,13 +61,37 @@ test("remains case sensitive", () => {
     assert.equal(result.score, 0);
 });
 
-test("removes only one trailing semicolon", () => {
+test("removes multiple trailing semicolons", () => {
     const result = evaluate(
         "const x = 1;;",
         "const x = 1",
     );
 
-    assert.equal(result.correct, false);
+    assert.equal(result.correct, true);
+});
+
+test("normalizes CRLF and CR line endings", () => {
+    assert.equal(
+        evaluate("first\r\nsecond", "first\nsecond").correct,
+        true,
+    );
+
+    assert.equal(
+        evaluate("first\rsecond", "first\nsecond").correct,
+        true,
+    );
+});
+
+test("normalizes smart and straight quotes", () => {
+    assert.equal(
+        evaluate("console.log(“hello”)", "console.log(\"hello\")").correct,
+        true,
+    );
+
+    assert.equal(
+        evaluate("const label = ‘hello’", "const label = 'hello'").correct,
+        true,
+    );
 });
 
 test("returns incorrect for different answers", () => {

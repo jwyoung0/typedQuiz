@@ -4,17 +4,19 @@
  evaluation result ({ correct, score, feedback })
  */
 
-function normalize(value) {
-    return value
-        .trim()                 // trim whitespace beginning and end
-        .replace(/\s+/g, " ")   // multiple consecutive spaces to one
-        .replace(/;$/, "");     // removes semicolon if at end
-}
+import {
+    normalizeAnswer
+} from "../normalization/answer-normalizer.js";
 
 export const textEntryEvaluator = {
     evaluate({ question, answer }) {
-        const correct =
-            normalize(answer) === normalize(question.answer);
+        const submitted = normalizeAnswer(answer);
+        
+        const expected = normalizeAnswer(
+            question.answer
+        );
+        
+        const correct = submitted === expected;
         
         return {
             correct,
