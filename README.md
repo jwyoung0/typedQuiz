@@ -1,7 +1,18 @@
 
 # Typed Quiz App
 
-This app is helpful for learning programming language syntax.
+Typed Quiz is a browser-based study app for practicing programming language syntax through custom, typed-answer quizzes. Create a set for a topic or chapter, add questions with the code you want to remember, and test yourself by typing each answer.
+
+Each quiz presents questions in a randomized order and checks typed responses against the expected answer. You receive immediate correct-or-incorrect feedback, see your final score, and have completed attempts saved for later use. Quiz sets can be edited or deleted at any time, and individual sets can be exported as text for printing or offline review.
+
+## What You Can Do
+
+- Create, rename, and organize programming quiz sets.
+- Add, edit, and remove code-answer questions.
+- Practice with randomized questions and keyboard-friendly answer entry.
+- Check responses immediately and review the expected answer after a miss.
+- View a final score and keep completed quiz attempts.
+- Export a quiz set as a `.txt`-ready text file.
 
 ---
 
