@@ -11,19 +11,25 @@
     <h1>Typed Quiz</h1>
 
     <section id="management-screen">
-      <h2>Quiz Sets</h2>
-      <button type="button" id="export-quizzes">Export Questions and Answers</button>
+      <section id="sets-list-screen" aria-labelledby="sets-list-heading">      
+        <h2 id="sets-list-heading">Quiz Sets</h2>
+        <button type="button" id="export-quizzes">Export Questions and Answers</button>
 
-      <form id="set-form" class="form">
-        <input id="set-title" placeholder="Set title" required />
-        <input id="set-language" placeholder="Programming language" required />
-        <button type="submit">Create Set</button>
-      </form>
+        <form id="set-form" class="form">
+          <input id="set-title" placeholder="Set title" required />
+          <input id="set-language" placeholder="Programming language" required />
+          <button type="submit">Create Set</button>
+        </form>
 
-      <div id="set-list"></div>
+        <div id="set-list"></div>
+      </section>  
 
-      <section id="set-editor" hidden>
-        <hr />
+      <section id="set-editor" aria-labelledby="editor-title" hidden>
+        <a href="/" id="back-to-sets">Back to sets</a>
+
+        <p id="set-loading" role="status" aria-live="polite" hidden></p>
+        <div id="set-error" role="alert" aria-live="assertive" hidden></div>
+
         <h2 id="editor-title"></h2>
         <button type="button" id="export-set">Export This Set</button>
 

@@ -41,11 +41,11 @@ async function loadSets() {
       details.textContent =
         `${set.language} • ${set.questionCount} question(s)`;
 
-      const editButton = document.createElement("button");
-      editButton.textContent = "Manage";
-      editButton.addEventListener("click", () => selectSet(set.id));
+      const manageLink = document.createElement("a");
+      manageLink.href = `/sets/${encodeURIComponent(set.id)}`;
+      manageLink.textContent = "Manage";
 
-      card.append(title, details, editButton);
+      card.append(title, details, manageLink);
       setList.appendChild(card);
     }
   } catch (error) {
