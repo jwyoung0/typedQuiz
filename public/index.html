@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Typed Quiz</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <main class="container">
@@ -22,6 +22,7 @@
         </form>
 
         <div id="set-list"></div>
+        <div id="sets-list-error" role="alert" aria-live="assertive" hidden></div>
       </section>  
 
       <section id="set-editor" aria-labelledby="editor-title" hidden>
@@ -31,29 +32,31 @@
         <div id="set-error" role="alert" aria-live="assertive" hidden></div>
 
         <h2 id="editor-title"></h2>
-        <button type="button" id="export-set">Export This Set</button>
+        <div id="set-content" hidden>
+          <button type="button" id="export-set">Export This Set</button>
 
-        <form id="edit-set-form" class="form">
-          <input id="edit-set-title" required />
-          <input id="edit-set-language" required />
-          <button type="submit">Save Set</button>
-          <button type="button" id="delete-set" class="danger">
-            Delete Set
-          </button>
-        </form>
+          <form id="edit-set-form" class="form">
+            <input id="edit-set-title" required />
+            <input id="edit-set-language" required />
+            <button type="submit">Save Set</button>
+            <button type="button" id="delete-set" class="danger">
+              Delete Set
+            </button>
+          </form>
 
-        <h3>Questions</h3>
+          <h3>Questions</h3>
 
-        <form id="question-form" class="form">
-          <textarea id="question-prompt" placeholder="Question" required></textarea>
-          <textarea id="question-answer" placeholder="Expected code answer" required></textarea>
-          <button type="submit" id="question-submit">Add Question</button>
-          <button type="button" id="cancel-question" hidden>Cancel</button>
-        </form>
+          <form id="question-form" class="form">
+            <textarea id="question-prompt" placeholder="Question" required></textarea>
+            <textarea id="question-answer" placeholder="Expected code answer" required></textarea>
+            <button type="submit" id="question-submit">Add Question</button>
+            <button type="button" id="cancel-question" hidden>Cancel</button>
+          </form>
 
-        <div id="question-list"></div>
+          <div id="question-list"></div>
 
-        <button type="button" id="start-quiz">Start This Quiz</button>
+          <button type="button" id="start-quiz">Start This Quiz</button>
+        </div>
       </section>
     </section>
 
@@ -84,6 +87,6 @@
     </section>
   </main>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>

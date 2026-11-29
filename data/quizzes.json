@@ -858,6 +858,12 @@
       "score": 0,
       "total": 2,
       "completedAt": "2026-11-17T07:13:08.284Z"
+    },
+    {
+      "quizId": "python-basics",
+      "score": 1,
+      "total": 2,
+      "completedAt": "2026-11-29T19:36:14.778Z"
     }
   ]
 }

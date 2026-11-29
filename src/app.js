@@ -21,9 +21,13 @@ const fileRepository = createQuizFileRepository(
 const setRepository = createJsonSetRepository(fileRepository);
 const attemptRepository = createJsonAttemptRepository(fileRepository);
 
+const publicDir = path.join(projectRoot, "public");
+const appShellPath = path.join(publicDir, "index.html");
+
+
 const app = express();
 app.use(express.json());
-app.use(express.static(path.join(projectRoot, "public")));
+app.use(express.static(publicDir));
 
 app.use(
   "/api",
@@ -34,5 +38,13 @@ app.use(
 );
 app.use("/api", createQuizRouter(createQuizService(setRepository)));
 app.use("/api", createAttemptRouter(createAttemptService(attemptRepository, setRepository)));
+
+app.get("/sets/:setId", (req, res, next) => {
+  res.sendFile(appShellPath, (error) => {
+    if (error) {
+      next(error);
+    }
+  });
+});
 
 export default app;

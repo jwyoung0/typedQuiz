@@ -1,9 +1,14 @@
 import { api, showError } from "./api.js";
 
 const managementScreen = document.querySelector("#management-screen");
+const setsListScreen = document.querySelector("#sets-list-screen");
 const setForm = document.querySelector("#set-form");
 const setList = document.querySelector("#set-list");
+const setsListError = document.querySelector("#sets-list-error");
 const setEditor = document.querySelector("#set-editor");
+const setContent = document.querySelector("#set-content");
+const setLoading = document.querySelector("#set-loading");
+const setError = document.querySelector("#set-error");
 const editorTitle = document.querySelector("#editor-title");
 const editSetForm = document.querySelector("#edit-set-form");
 const editSetTitle = document.querySelector("#edit-set-title");
@@ -21,6 +26,9 @@ let selectedSet = null;
 let editingQuestionId = null;
 
 async function loadSets() {
+  setsListError.hidden = true;
+  setsListError.textContent = "";
+
   try {
     const sets = await api("/api/sets");
     setList.replaceChildren();
@@ -49,23 +57,40 @@ async function loadSets() {
       setList.appendChild(card);
     }
   } catch (error) {
-    showError(error);
+    setList.replaceChildren();
+    setsListError.textContent = error.message;
+    setsListError.hidden = false;
   }
 }
 
 async function selectSet(setId) {
-  try {
-    selectedSet = await api(`/api/sets/${setId}`);
+  selectedSet = null;
+  editorTitle.textContent = "Set details";
+  setContent.hidden = true;
+  setLoading.textContent = "Loading set...";
+  setLoading.hidden = false;
+  setError.textContent = "";
+  setError.hidden = true;
+  questionList.replaceChildren();
 
-    setEditor.hidden = false;
+  try {
+    selectedSet = await api(
+      `/api/sets/${encodeURIComponent(setId)}`
+    );
+
     editorTitle.textContent = `Manage: ${selectedSet.title}`;
     editSetTitle.value = selectedSet.title;
     editSetLanguage.value = selectedSet.language;
 
     resetQuestionForm();
     renderQuestions();
+    setLoading.hidden = true;
+    setContent.hidden = false;
   } catch (error) {
-    showError(error);
+    setLoading.hidden = true;
+    editorTitle.textContent = "Set unavailable";
+    setError.textContent = error.message;
+    setError.hidden = false;
   }
 }
 
@@ -132,7 +157,10 @@ async function deleteQuestion(questionId) {
   }
 }
 
-export function initializeSetManagement({ onStartQuiz }) {
+export async function initializeSetManagement({
+  route,
+  onStartQuiz
+}) {
   document.querySelector("#export-set").addEventListener("click", () => {
     if (selectedSet) {
       window.location.href =
@@ -193,8 +221,7 @@ export function initializeSetManagement({ onStartQuiz }) {
     try {
       await api(`/api/sets/${selectedSet.id}`, { method: "DELETE" });
       selectedSet = null;
-      setEditor.hidden = true;
-      await loadSets();
+      window.location.assign("/");
     } catch (error) {
       showError(error);
     }
@@ -241,5 +268,30 @@ export function initializeSetManagement({ onStartQuiz }) {
     onStartQuiz(selectedSet);
   });
 
-  loadSets();
+  managementScreen.hidden = false;
+  setsListScreen.hidden = true;
+  setEditor.hidden = true;
+  setContent.hidden = true;
+  setLoading.hidden = true;
+  setError.hidden = true;
+  document.querySelector("#quiz-screen").hidden = true;
+  document.querySelector("#results").hidden = true;
+
+  if (route.type === "list") {
+    selectedSet = null;
+    setsListScreen.hidden = false;
+    await loadSets();
+    return;
+  }
+
+  setEditor.hidden = false;
+
+  if (route.type === "set") {
+    await selectSet(route.setId);
+    return;
+  }
+
+  editorTitle.textContent = "Page not found";
+  setError.textContent = "Page not found.";
+  setError.hidden = false;
 }
